@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإدارة المتكاملة للقمح | الرئيسية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-700-normal.css">
+<style>
+  * { font-family: 'Cairo', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 50%, #f0fdf4 100%);
+    min-height: 100vh;
+  }
+  .hero-bg {
+    background: linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M30 5c2 8 8 14 16 16-8 2-14 8-16 16-2-8-8-14-16-16 8-2 14-8 16-16z'/%3E%3C/svg%3E");
+  }
+  .card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(20, 83, 45, 0.08);
+    transition: all 0.3s ease;
+  }
+  .card:hover { box-shadow: 0 8px 30px rgba(20, 83, 45, 0.15); transform: translateY(-2px); }
+  .section-title {
+    background: linear-gradient(135deg, #14532d, #15803d);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  
+  /* Navigation Styles */
+  .nav-container {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: inline-block;
+    font-size: 0.95rem;
+  }
+  .nav-link:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  .nav-link.active {
+    background: rgba(255,255,255,0.2);
+  }
+  
+  /* Dropdown Menu - Desktop */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    min-width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-top: 8px;
+    overflow: hidden;
+    z-index: 1001;
+  }
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+  .dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: #14532d !important;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f0fdf4;
+  }
+  .dropdown-menu a:hover {
+    background: #f0fdf4;
+    padding-right: 28px;
+  }
+  .dropdown-menu a:last-child {
+    border-bottom: none;
+  }
+  
+  /* Mobile Menu */
+  .mobile-menu {
+    display: none;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    padding: 16px;
+  }
+  .mobile-menu.active {
+    display: block;
+  }
+  .mobile-nav-link {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: all 0.2s;
+  }
+  .mobile-nav-link:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  .mobile-dropdown {
+    display: none;
+    padding-right: 20px;
+    margin-top: 4px;
+  }
+  .mobile-dropdown.active {
+    display: block;
+  }
+  .mobile-dropdown a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    border-right: 2px solid rgba(255,255,255,0.2);
+  }
+  .mobile-dropdown a:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  
+  @media (max-width: 1024px) {
+    .desktop-nav { display: none; }
+    .mobile-menu-btn { display: flex !important; }
+  }
+  @media (min-width: 1025px) {
+    .mobile-menu-btn { display: none !important; }
+    .mobile-menu { display: none !important; }
+  }
+  
+  .feature-card {
+    background: linear-gradient(135deg, #f0fdf4, white);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    display: block;
+    text-decoration: none;
+  }
+  .feature-card:hover {
+    border-color: #166534;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(20,83,45,0.12);
+  }
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #166534, #15803d);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: white;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border-right: 4px solid #166534;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeInUp 0.6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav-container">
+  <div class="max-w-7xl mx-auto px-4 py-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <div class="desktop-nav flex items-center gap-1 flex-wrap">
+        <a href="index.html" class="nav-link active">الرئيسية</a>
+        <a href="sorts.html" class="nav-link">الأصناف</a>
+        <a href="climate.html" class="nav-link">المناخ</a>
+        
+        <div class="dropdown">
+          <a href="#" class="nav-link flex items-center gap-1">
+            بخر النتح
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="etoplany.html">بلاني & كريدل</a>
+            <a href="etohar.html">هارجرفس</a>
+            <a href="etopenman.html">بينمان & مونتيس</a>
+          </div>
+        </div>
+        
+        <a href="irrigation.html" class="nav-link">الري</a>
+        
+        <div class="dropdown">
+          <a href="#" class="nav-link flex items-center gap-1">
+            التسميد
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="fertpre.html">إعداد الأرض</a>
+            <a href="fertnewland.html">الأرض الجديدة</a>
+            <a href="fertoldland.html">الأرض القديمة</a>
+          </div>
+        </div>
+        
+        <a href="diseases.html" class="nav-link">الأمراض</a>
+        <a href="insects.html" class="nav-link">الحشرات</a>
+        <a href="weed.html" class="nav-link">الحشائش</a>
+        <a href="clipping.html" class="nav-link">زراعة القمح</a>
+        <a href="breadths_of_decreasing_elements.html" class="nav-link">نقص العناصر</a>
+		<a href="csa.html" class="mobile-nav-link">الزراعة الذكية</a>
+        <a href="team.html" class="nav-link">فريق العمل</a>
+        <a href="contact.html" class="nav-link">اتصل بنا</a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn items-center justify-center w-10 h-10 bg-white/15 rounded-xl" onclick="toggleMobileMenu()">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="index.html" class="mobile-nav-link">الرئيسية</a>
+    <a href="sorts.html" class="mobile-nav-link">الأصناف</a>
+    <a href="climate.html" class="mobile-nav-link">المناخ</a>
+	<a href="csa.html" class="mobile-nav-link">الممارسات الذكية مناخيا</a>
+    
+    <div>
+      <a href="#" class="mobile-nav-link flex items-center justify-between" onclick="toggleMobileDropdown(event, 'mob-et')">
+        بخر النتح
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+      <div id="mob-et" class="mobile-dropdown">
+        <a href="etoplany.html">بلاني & كريدل</a>
+        <a href="etohar.html">هارجرفس</a>
+        <a href="etopenman.html">بينمان & مونتيس</a>
+      </div>
+    </div>
+    
+    <a href="irrigation.html" class="mobile-nav-link">الري</a>
+    
+    <div>
+      <a href="#" class="mobile-nav-link flex items-center justify-between" onclick="toggleMobileDropdown(event, 'mob-fert')">
+        التسميد
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+      <div id="mob-fert" class="mobile-dropdown">
+        <a href="fertpre.html">إعداد الأرض</a>
+        <a href="fertnewland.html">الأرض الجديدة</a>
+        <a href="fertoldland.html">الأرض القديمة</a>
+      </div>
+    </div>
+    
+    <a href="diseases.html" class="mobile-nav-link">الأمراض</a>
+    <a href="insects.html" class="mobile-nav-link">الحشرات</a>
+    <a href="weed.html" class="mobile-nav-link">الحشائش</a>
+    <a href="clipping.html" class="mobile-nav-link">زراعة القمح</a>
+    <a href="breadths_of_decreasing_elements.html" class="mobile-nav-link">نقص العناصر</a>
+	
+    <a href="team.html" class="mobile-nav-link">فريق العمل</a>
+    <a href="contact.html" class="mobile-nav-link">اتصل بنا</a>
+  </div>
+</nav>
+
+<!-- Hero Section - تم تصغير الارتفاع وإزالة الأزرار -->
+<section class="hero-bg text-white py-8 md:py-12 relative">
+  <div class="max-w-7xl mx-auto px-4 relative z-10">
+    <div class="text-center">
+      <h1 class="text-3xl md:text-4xl font-bold mb-3 animate-in">الإدارة المتكاملة للقمح</h1>
+      <p class="text-green-100 text-base md:text-lg max-w-3xl mx-auto animate-in">دليلك الشامل لإنتاج محصول قمح عالي الجودة والإنتاجية</p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+
+  <div class="card p-6 md:p-8 animate-in">
+    <div class="section-title">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      عن محصول القمح
+    </div>
+    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+      <p class="text-base md:text-lg">
+        يعتبر القمح أهم محاصيل الحبوب الغذائية التي يعتمد عليها الشعب المصري في غذائه، وتستخدم حبوبه لإنتاج الخبز والمكرونة، كما يستخدم مربوا الماشية تبن القمح كغذاء أساسي للحيوان.
+      </p>
+      <p class="text-base md:text-lg">
+        وتولي الدولة أهمية خاصة لمحصول القمح بالعمل على زيادة الإنتاج سواء بالزيادة الرأسية (زيادة إنتاجية الفدان) أو الزيادة الأفقية (زيادة المساحة المنزرعة) عن طريق تشجيع المزارعين على زراعته لمواجهة الزيادة المطردة في عدد السكان وزيادة الطلب على القمح ومنتجاته.
+      </p>
+      <p class="text-base md:text-lg">
+        وعلى الرغم من زيادة إنتاجية الفدان من حبوب القمح والتي بلغت حوالي <strong class="text-green-800">18.5 إردب للفدان</strong> كمتوسط إنتاجية على مستوى الدولة، إلا أنه مازالت هناك فجوة كبيرة بين الإنتاج والاستهلاك حيث تقوم الدولة باستيراد حوالي <strong class="text-green-800">5 إلى 5.5 مليون طن سنوياً</strong> لتوفير رغيف الخبز المدعم.
+      </p>
+      <p class="text-base md:text-lg">
+        ويمكن الوصول إلى زيادة الإنتاجية بعدة طرق أهمها التوسع في زراعة الأصناف الجديدة عالية المحصول وتطبيق التوصيات الفنية الخاصة بتلك الأصناف والتي تزيد من كفاءتها الإنتاجية وكذلك حماية المحصول من الآفات الضارة ومكافحتها في حينها لضمان سلامة المحصول.
+      </p>
+    </div>
+  </div>
+
+  <div class="card p-6 md:p-8 animate-in">
+    <div class="section-title">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      إحصائيات هامة
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="stat-card">
+        <div class="text-3xl md:text-4xl font-bold text-green-800 mb-2">18-20</div>
+        <div class="text-sm text-gray-600">إردب/فدان</div>
+        <div class="text-xs text-gray-500 mt-1">متوسط الإنتاجية</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl md:text-4xl font-bold text-green-800 mb-2">20</div>
+        <div class="text-sm text-gray-600">مليون طن</div>
+        <div class="text-xs text-gray-500 mt-1">الاستهلاك السنوي</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl md:text-4xl font-bold text-green-800 mb-2">3.76 </div>
+        <div class="text-sm text-gray-600">مليون فدان</div>
+        <div class="text-xs text-gray-500 mt-1">المساحة المنزرعة</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl md:text-4xl font-bold text-green-800 mb-2">10</div>
+        <div class="text-sm text-gray-600">ملايين طن</div>
+        <div class="text-xs text-gray-500 mt-1">الإنتاج المحلي</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-6 md:p-8 animate-in">
+    <div class="section-title">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      الأقسام الرئيسية
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <a href="sorts.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">الأصناف</h3>
+        <p class="text-xs text-gray-600">أصناف القمح المناسبة</p>
+      </a>
+      <a href="climate.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">المناخ</h3>
+        <p class="text-xs text-gray-600">الاحتياجات المناخية</p>
+      </a>
+      <a href="etoplany.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">بخر النتح</h3>
+        <p class="text-xs text-gray-600">حساب الاحتياجات المائية</p>
+      </a>
+      <a href="irrigation.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">الري</h3>
+        <p class="text-xs text-gray-600">برامج الري المناسبة</p>
+      </a>
+      <a href="fertoldland.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">التسميد</h3>
+        <p class="text-xs text-gray-600">برامج التسميد المتكاملة</p>
+      </a>
+      <a href="diseases.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">الأمراض</h3>
+        <p class="text-xs text-gray-600">الأمراض والعلاج</p>
+      </a>
+      <a href="insects.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">الحشرات</h3>
+        <p class="text-xs text-gray-600">مكافحة الحشرات</p>
+      </a>
+      <a href="weed.html" class="feature-card">
+        <div class="feature-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        </div>
+        <h3 class="font-bold text-green-900 mb-2">الحشائش</h3>
+        <p class="text-xs text-gray-600">مكافحة الحشائش</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="card p-6 md:p-8 animate-in">
+    <div class="section-title">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      الأراضي المستصلحة حديثاً
+    </div>
+    <div class="bg-gradient-to-l from-amber-50 to-white p-5 rounded-2xl border-r-4 border-amber-400">
+      <p class="text-gray-700 leading-relaxed">
+        تعتبر الأراضي المستصلحة حديثاً سواء الرملية أو الجيرية المروية جزءاً هاماً في خطة التوسع الأفقي في الأراضي الزراعية وفي الإنتاج الزراعي. والقمح في هذه الأراضي يتعرض لظروف غير مواتية تبعا لنوع التربة وقلة خصوبتها وقلة احتفاظها بمياه الري، لذلك فمن المهم اتباع التوصيات الفنية الخاصة بإنتاج القمح في تلك المناطق بكل دقة وبقدر الإمكان للوصول إلى محصول جيد.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="hero-bg text-white mt-10">
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm">الإدارة المتكاملة للقمح</div>
+          <div class="text-xs text-green-200">IMW - Integrated Wheat Management</div>
+        </div>
+      </div>
+      <div class="text-xs md:text-sm text-green-200">
+        Copyright 2026 - <a href="#" class="text-white hover:underline">IMW</a> - by <a href="https://www.arc.sci.eg/" class="text-white hover:underline">ARC</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Toggle mobile menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('active');
+}
+
+// Toggle mobile dropdown
+function toggleMobileDropdown(event, id) {
+  event.preventDefault();
+  event.stopPropagation();
+  const dropdown = document.getElementById(id);
+  dropdown.classList.toggle('active');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(e) {
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileBtn = document.querySelector('.mobile-menu-btn');
+  if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+    mobileMenu.classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>
